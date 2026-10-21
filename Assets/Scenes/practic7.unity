@@ -135,7 +135,7 @@ GameObject:
   - component: {fileID: 20636676}
   - component: {fileID: 20636675}
   m_Layer: 5
-  m_Name: Start3
+  m_Name: Start3zapas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -326,9 +326,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1266686358}
-        m_TargetAssemblyTypeName: Test, Assembly-CSharp
-        m_MethodName: Start
+      - m_Target: {fileID: 591943071}
+        m_TargetAssemblyTypeName: StartTimer, Assembly-CSharp
+        m_MethodName: StartGame
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -387,6 +387,7 @@ GameObject:
   - component: {fileID: 211074237}
   - component: {fileID: 211074239}
   - component: {fileID: 211074238}
+  - component: {fileID: 211074240}
   m_Layer: 5
   m_Name: Time3
   m_TagString: Untagged
@@ -453,6 +454,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 211074236}
   m_CullTransparentMesh: 1
+--- !u!114 &211074240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 211074236}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8f186d55f2444596125f50c998a8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  StartButton: {fileID: 1967409493}
+  MaxTime: 3
+  timerImage: {fileID: 587772184}
 --- !u!1 &214836529
 GameObject:
   m_ObjectHideFlags: 0
@@ -962,6 +978,7 @@ GameObject:
   - component: {fileID: 591943068}
   - component: {fileID: 591943070}
   - component: {fileID: 591943069}
+  - component: {fileID: 591943071}
   m_Layer: 5
   m_Name: Timer1
   m_TagString: Untagged
@@ -1028,6 +1045,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 591943067}
   m_CullTransparentMesh: 1
+--- !u!114 &591943071
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 591943067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8f186d55f2444596125f50c998a8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  StartButton: {fileID: 63191770}
+  MaxTime: 1
+  timerImage: {fileID: 956810354}
 --- !u!1 &608754989
 GameObject:
   m_ObjectHideFlags: 0
@@ -1204,7 +1236,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 654552906}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2076500086}
+        m_TargetAssemblyTypeName: StartTimer, Assembly-CSharp
+        m_MethodName: StartGame
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &654552906
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1431,7 +1475,6 @@ GameObject:
   - component: {fileID: 1266686357}
   - component: {fileID: 1266686356}
   - component: {fileID: 1266686355}
-  - component: {fileID: 1266686358}
   m_Layer: 0
   m_Name: EventSystem
   m_TagString: Untagged
@@ -1489,21 +1532,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1266686358
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1266686354}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e8d8f186d55f2444596125f50c998a8e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  StartButton: {fileID: 63191770}
-  MaxTime: 1
-  Timer: {fileID: 956810354}
 --- !u!1 &1333183452
 GameObject:
   m_ObjectHideFlags: 0
@@ -1516,7 +1544,7 @@ GameObject:
   - component: {fileID: 1333183455}
   - component: {fileID: 1333183454}
   m_Layer: 5
-  m_Name: TimerReload3
+  m_Name: TimerReload3(zapa
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1962,7 +1990,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1967409494}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 211074240}
+        m_TargetAssemblyTypeName: StartTimer, Assembly-CSharp
+        m_MethodName: StartGame
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1967409494
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2012,6 +2052,7 @@ GameObject:
   - component: {fileID: 2076500083}
   - component: {fileID: 2076500085}
   - component: {fileID: 2076500084}
+  - component: {fileID: 2076500086}
   m_Layer: 5
   m_Name: Time2
   m_TagString: Untagged
@@ -2078,6 +2119,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2076500082}
   m_CullTransparentMesh: 1
+--- !u!114 &2076500086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2076500082}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d8f186d55f2444596125f50c998a8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  StartButton: {fileID: 654552905}
+  MaxTime: 2
+  timerImage: {fileID: 1884972071}
 --- !u!1 &2084615781
 GameObject:
   m_ObjectHideFlags: 0
