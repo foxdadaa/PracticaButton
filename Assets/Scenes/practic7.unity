@@ -556,8 +556,9 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 737508004}
   - {fileID: 1468033146}
+  - {fileID: 737508004}
+  - {fileID: 1057067859}
   m_Father: {fileID: 1183547611}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -962,7 +963,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   StartButton: {fileID: 63191770}
-  MaxTime: 4
+  MaxTime: 1
   timerImage: {fileID: 956810354}
   eda: {fileID: 1787282097}
   human: {fileID: 787459571}
@@ -1358,7 +1359,6 @@ RectTransform:
   m_Children:
   - {fileID: 591943068}
   - {fileID: 2076500083}
-  - {fileID: 1937817732}
   m_Father: {fileID: 351966607}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -1417,12 +1417,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7b6362cfd4d2914081063915f5cb849, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  restart: {fileID: 1057067858}
   millet: {fileID: 1875301370}
   warrior: {fileID: 1266686358}
   DayTimer: {fileID: 1757359634}
   DayStart: {fileID: 1864649322}
   DayTime: {fileID: 1616851709}
-  evilwarrior: {fileID: 0}
 --- !u!114 &787459572
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1763,7 +1763,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -250, y: 1.3745}
+  m_AnchoredPosition: {x: -264, y: 1.3745}
   m_SizeDelta: {x: 200, y: 47.25}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &999238541
@@ -1862,6 +1862,82 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 999238539}
+  m_CullTransparentMesh: 1
+--- !u!1 &1057067858
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1057067859}
+  - component: {fileID: 1057067861}
+  - component: {fileID: 1057067860}
+  m_Layer: 5
+  m_Name: MenuRestart
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &1057067859
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1057067858}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1937817732}
+  m_Father: {fileID: 351966607}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0.000030518, y: -54.269497}
+  m_SizeDelta: {x: 951.9023, y: 573.4592}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1057067860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1057067858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.7924528, g: 0.78123885, b: 0.78123885, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1057067861
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1057067858}
   m_CullTransparentMesh: 1
 --- !u!1 &1183547607
 GameObject:
@@ -1978,6 +2054,7 @@ GameObject:
   - component: {fileID: 1266686355}
   - component: {fileID: 1266686358}
   - component: {fileID: 1266686359}
+  - component: {fileID: 1266686360}
   m_Layer: 0
   m_Name: EventSystem
   m_TagString: Untagged
@@ -2063,6 +2140,19 @@ MonoBehaviour:
   human: {fileID: 787459571}
   Days: {fileID: 802659010}
   EnemyCounter: {fileID: 999238541}
+  CounterWar: {fileID: 589499567}
+--- !u!114 &1266686360
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1266686354}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b73af613ad4dc3d4f80257b792abbe5b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1468033145
 GameObject:
   m_ObjectHideFlags: 0
@@ -3111,7 +3201,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1937817732
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3125,11 +3215,11 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 65533079}
-  m_Father: {fileID: 737508004}
+  m_Father: {fileID: 1057067859}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.000038147, y: -204}
+  m_AnchoredPosition: {x: 0.000038147, y: -186}
   m_SizeDelta: {x: 345.6432, y: 148.1071}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1937817733
@@ -3176,9 +3266,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 591943067}
-        m_TargetAssemblyTypeName: StartTimer, Assembly-CSharp
-        m_MethodName: 
+      - m_Target: {fileID: 1266686360}
+        m_TargetAssemblyTypeName: RestartGame, Assembly-CSharp
+        m_MethodName: restart
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3451,7 +3541,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   StartButton: {fileID: 654552905}
-  MaxTime: 7
+  MaxTime: 1
   timerImage: {fileID: 1884972071}
   eda: {fileID: 1787282097}
   human: {fileID: 787459571}

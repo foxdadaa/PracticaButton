@@ -13,6 +13,7 @@ public class Human : MonoBehaviour
     public static int food = 10;
     public static int DaysLeft = 0;
     float time = 5f;
+    public GameObject restart;
     int FoodCreat;
     public TMP_Text millet;
     public CreatWarrior warrior;
@@ -21,7 +22,7 @@ public class Human : MonoBehaviour
     public GameObject DayStart;
     public GameObject DayTime;
     public static bool cheak = false;
-    public wars evilwarrior;
+    bool pause = false;
     public static bool EnemyGo = false;
     private void Start()
     {
@@ -34,31 +35,38 @@ public class Human : MonoBehaviour
     }
     private void Update()
     {
-        DayTimer.text = Mathf.CeilToInt(time).ToString();
-        if (people == 0 && war == 0)
+        if(pause == false)
         {
-            return;
-        }
-        else if (cheak == true)
-        {
-            DayTime.SetActive(true);
-            DayStart.SetActive(false);
-            cheak = false;
-            EnemyGo = true;
-        }
-        FoodCreat = people * 2;
-        time = time - Time.deltaTime;
-        if (time <= 0) 
-        {
-            food = food + FoodCreat - war;
-            if(food < 0)
+            Debug.Log(food);
+            DayTimer.text = Mathf.CeilToInt(time).ToString();
+            if (people == 0 && war == 0)
             {
-                //появление окна проигрыша
                 return;
             }
-            millet.text = food.ToString();
-            time = 5;
-            DaysLeft = DaysLeft + 1;
+            else if (cheak == true)
+            {
+                DayTime.SetActive(true);
+                DayStart.SetActive(false);
+                cheak = false;
+                EnemyGo = true;
+            }
+            FoodCreat = people * 2;
+            time = time - Time.deltaTime;
+            if (time <= 0) 
+            {
+                food = food + FoodCreat - war;
+                if(food < 0)
+                {
+                    Time.timeScale = 0;
+                    restart.SetActive(true);
+                    pause = true;
+                    //пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ
+                    return;
+                }
+                millet.text = food.ToString();
+                time = 5;
+                DaysLeft = DaysLeft + 1;
+            }
         }
     }
 }

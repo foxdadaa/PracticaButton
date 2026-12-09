@@ -48,7 +48,6 @@ public class warrior : MonoBehaviour
             cheack = false;
             time = MaxTime;
             cwarr.creatwar();
-
         }
         timerImage.fillAmount = time / MaxTime;
     }

@@ -8,7 +8,6 @@ public class CreatWarrior : MonoBehaviour
 {
     public TMP_Text Warrior;
     int warrior = 0;
-    int war;
 
     private void Start()
     {
@@ -16,13 +15,11 @@ public class CreatWarrior : MonoBehaviour
     }
     private void Update()
     {
-        war = warrior;
-        Human.war = war;
+        Human.war = warrior;
     }
     public void creatwar()
     {
         Warrior.text = (++warrior).ToString();
-        war = warrior;
-        Human.war = war;
+        Human.war = warrior;
     }
 }

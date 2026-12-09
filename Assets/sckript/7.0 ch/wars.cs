@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
@@ -14,10 +14,8 @@ public class wars : MonoBehaviour
     int DaysLeft;
     public TMP_Text Days;
     public TMP_Text EnemyCounter;
+    public TMP_Text CounterWar;
     int a = 0;
-    private void Start()
-    {
-    }
     private void Update()
     {
         warriors = Human.war;
@@ -35,14 +33,15 @@ public class wars : MonoBehaviour
             Human.DaysLeft = 0;
             if (warriors - war[a] < 0)
             {
-                //îêíî ïðîèãðûøà
+                //Ð¾ÐºÐ½Ð¾ Ð¿Ñ€Ð¾Ð¸Ð³Ñ€Ñ‹ÑˆÐ°
                 Time.timeScale = 0;
             }
             else
             {
                 Human.war = Human.war - war[a];
+                CounterWar.text = Human.war.ToString();
                 DaysToWar = 5;
-                // ñâåðõó ñäåëàòü óâåëè÷åíèå äíåé
+                // ÑÐ²ÐµÑ€Ñ…Ñƒ ÑÐ´ÐµÐ»Ð°Ñ‚ÑŒ ÑƒÐ²ÐµÐ»Ð¸Ñ‡ÐµÐ½Ð¸Ðµ Ð´Ð½ÐµÐ¹
                 a = a + 1;
             }
         }
