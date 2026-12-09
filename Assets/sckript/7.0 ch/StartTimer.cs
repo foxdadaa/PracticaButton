@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
+using System.Data;
+using System.Runtime.CompilerServices;
 using TMPro;
+using UnityEngine;
 using UnityEngine.UI;
 public class StartTimer : MonoBehaviour
 {
@@ -10,31 +12,43 @@ public class StartTimer : MonoBehaviour
     private float time;
     private bool cheack = false;
     public Image timerImage;
+    public Food eda;
+    public Human human;
+
     public void StartGame()
     {
-        Debug.Log("Test::Start(); -- timerImage:" + timerImage);
+        //Debug.Log("Test::Start(); -- timerImage:" + timerImage);
         if (timerImage == null) timerImage = GetComponent<UnityEngine.UI.Image>();
-        Debug.Log("Test::Start(); -- timerImage:" + timerImage);
+        //Debug.Log("Test::Start(); -- timerImage:" + timerImage);
         if(cheack == true)
         {
             return;
         }
-        else
+        else if(Human.food >= 5)
         {
+            Human.food -= 5;
             time = MaxTime;
             cheack = true;
+            human.cheakfood();
+        }
+        else
+        {
+            return;
         }
     }
-
     void Update()
     {
         if(cheack == false) return;
         time -= Time.deltaTime;
 
-        if (time <= 0) {
+        if (time <= 0) 
+        {
+            Human.cheak = true;
             cheack = false;
+            eda.foood();
+            //Debug.Log(2);
             time = MaxTime;
-            Debug.Log("Test::Update(); -- timerImage:" + timerImage);
+            //Debug.Log("Test::Update(); -- timerImage:" + timerImage);
         }
 
         // Debug.Log("Test::Update(); -- timerImage:" + timerImage);
