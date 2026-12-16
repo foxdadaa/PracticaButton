@@ -1,7 +1,8 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 using TMPro;
+using Unity.VisualScripting;
+using UnityEngine;
 
 public class wars : MonoBehaviour
 {
@@ -9,13 +10,14 @@ public class wars : MonoBehaviour
     int food;
     bool evilwarrior = false;
     int warriors;
-    int DaysToWar = 7;
+    public int DaysToWar = 7;
     private int[] war = {2, 4 , 6 , 10};
-    int DaysLeft;
+    public static int DaysLeft;
     public TMP_Text Days;
     public TMP_Text EnemyCounter;
     public TMP_Text CounterWar;
-    int a = 0;
+    public static int b = 0;
+    public GameObject ResMenu;
     private void Update()
     {
         warriors = Human.war;
@@ -25,25 +27,31 @@ public class wars : MonoBehaviour
             return;
         }
         DaysLeft = Human.DaysLeft;
-        EnemyCounter.text = war[a].ToString();
+        EnemyCounter.text = war[b].ToString();
         Days.text = (DaysToWar - DaysLeft).ToString();
         //Debug.Log(Days.text.ToString());
         if(DaysToWar - DaysLeft == 0)
         {
             Human.DaysLeft = 0;
-            if (warriors - war[a] < 0)
+            if (warriors - war[b] < 0)
             {
                 //окно проигрыша
+                ResMenu.SetActive(true);
+                Human.pause = true;
                 Time.timeScale = 0;
             }
             else
             {
-                Human.war = Human.war - war[a];
+                Human.war = Human.war - war[b];
                 CounterWar.text = Human.war.ToString();
-                DaysToWar = 5;
+                DaysToWar = 5 + b;
                 // сверху сделать увеличение дней
-                a = a + 1;
+                b = b + 1;
             }
         }
+    }
+    public void Restart()
+    {
+        Days.text = (DaysToWar - DaysLeft).ToString();
     }
 }

@@ -17,6 +17,7 @@ public class StartTimer : MonoBehaviour
 
     public void StartGame()
     {
+        if (Human.pause == true) return;
         //Debug.Log("Test::Start(); -- timerImage:" + timerImage);
         if (timerImage == null) timerImage = GetComponent<UnityEngine.UI.Image>();
         //Debug.Log("Test::Start(); -- timerImage:" + timerImage);
@@ -38,7 +39,8 @@ public class StartTimer : MonoBehaviour
     }
     void Update()
     {
-        if(cheack == false) return;
+        if (Human.pause == true) return;
+        if (cheack == false) return;
         time -= Time.deltaTime;
 
         if (time <= 0) 
@@ -51,8 +53,16 @@ public class StartTimer : MonoBehaviour
             //Debug.Log("Test::Update(); -- timerImage:" + timerImage);
         }
 
+
         // Debug.Log("Test::Update(); -- timerImage:" + timerImage);
         timerImage.fillAmount = time / MaxTime;
         //timerImage.fillAmount = MaxTime / time;
+    }
+    public void restartGame()
+    {
+        if (timerImage != null) timerImage.fillAmount = 0f;
+        MaxTime = 1f;
+        cheack = false;
+        human.cheakfood();
     }
 }

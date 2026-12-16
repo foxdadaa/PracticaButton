@@ -1,17 +1,22 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
+using System.Threading;
 using TMPro;
+using UnityEngine;
 using UnityEngine.UI;
 
 public class Food : MonoBehaviour
 {
     public TMP_Text Vaule;
-    int a = 0; 
+    public static int a = 0;
    
     private void Start()
     {
         Vaule.text = a.ToString();
+    }
+    private void Update()
+    {
+        Vaule.text = Human.people.ToString();
     }
     public void foood()
     {

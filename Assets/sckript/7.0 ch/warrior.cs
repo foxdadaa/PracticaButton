@@ -18,6 +18,7 @@ public class warrior : MonoBehaviour
     public CreatWarrior cwarr;
     public void StartGame()
     {
+        if (Human.pause == true) return;
         //Debug.Log("Test::Start(); -- timerImage:" + timerImage);
         if (timerImage == null) timerImage = GetComponent<UnityEngine.UI.Image>();
         //Debug.Log("Test::Start(); -- timerImage:" + timerImage);
@@ -39,6 +40,7 @@ public class warrior : MonoBehaviour
     }
     void Update()
     {
+        if (Human.pause == true) return;
         if (cheack == false) return;
         time -= Time.deltaTime;
 
@@ -50,5 +52,12 @@ public class warrior : MonoBehaviour
             cwarr.creatwar();
         }
         timerImage.fillAmount = time / MaxTime;
+    }
+    public void RestartGame()
+    {
+        if (timerImage != null) timerImage.fillAmount = 0f;
+        MaxTime = 1f;
+        cheack = false;
+        human.cheakfood();
     }
 }

@@ -15,11 +15,11 @@ public class CreatWarrior : MonoBehaviour
     }
     private void Update()
     {
-        Human.war = warrior;
+        Warrior.text = Human.war.ToString();
     }
     public void creatwar()
     {
-        Warrior.text = (++warrior).ToString();
-        Human.war = warrior;
-    }
+        Human.war = Human.war +1;
+        warrior = Human.war;
+    }   
 }

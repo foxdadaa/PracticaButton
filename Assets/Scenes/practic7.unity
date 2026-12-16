@@ -2138,9 +2138,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   human: {fileID: 787459571}
+  DaysToWar: 7
   Days: {fileID: 802659010}
   EnemyCounter: {fileID: 999238541}
   CounterWar: {fileID: 589499567}
+  ResMenu: {fileID: 1057067858}
 --- !u!114 &1266686360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2153,6 +2155,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b73af613ad4dc3d4f80257b792abbe5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  human: {fileID: 787459571}
+  Wars: {fileID: 1266686359}
+  st: {fileID: 591943071}
+  war: {fileID: 2076500086}
+  food: {fileID: 1787282097}
+  Restart: {fileID: 1057067858}
 --- !u!1 &1468033145
 GameObject:
   m_ObjectHideFlags: 0

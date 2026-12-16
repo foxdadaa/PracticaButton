@@ -2,11 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using Unity.Collections.LowLevel.Unsafe;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.UI;
 using static System.Net.Mime.MediaTypeNames;
-using static UnityEditor.Experimental.AssetDatabaseExperimental.AssetDatabaseCounters;
 public class Human : MonoBehaviour
 {
     public static int people = 0;
@@ -22,7 +20,7 @@ public class Human : MonoBehaviour
     public GameObject DayStart;
     public GameObject DayTime;
     public static bool cheak = false;
-    bool pause = false;
+    public static bool pause = false;
     public static bool EnemyGo = false;
     private void Start()
     {
@@ -37,7 +35,7 @@ public class Human : MonoBehaviour
     {
         if(pause == false)
         {
-            Debug.Log(food);
+            //Debug.Log(food);
             DayTimer.text = Mathf.CeilToInt(time).ToString();
             if (people == 0 && war == 0)
             {
@@ -68,5 +66,11 @@ public class Human : MonoBehaviour
                 DaysLeft = DaysLeft + 1;
             }
         }
+    }
+    public void ResetTimer()
+    {
+        time = 5f;
+        millet.text = food.ToString();
+        DayTimer.text = Mathf.CeilToInt(time).ToString();
     }
 }
