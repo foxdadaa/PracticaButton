@@ -10,6 +10,7 @@ public class wars : MonoBehaviour
     int food;
     bool evilwarrior = false;
     int warriors;
+    public GameObject[] warrvar = {};
     public int DaysToWar = 7;
     private int[] war = {2, 4 , 6 , 10};
     public static int DaysLeft;
@@ -18,6 +19,13 @@ public class wars : MonoBehaviour
     public TMP_Text CounterWar;
     public static int b = 0;
     public GameObject ResMenu;
+    private void Start()
+    {
+        for (int i = 0; i < 7; i++)
+        {
+            warrvar[i].SetActive(false);
+        }
+    }
     private void Update()
     {
         warriors = Human.war;
@@ -25,6 +33,10 @@ public class wars : MonoBehaviour
         if (evilwarrior == false)
         {
             return;
+        }
+          for (int i = 0; i < war[b]; i++)
+        {
+            warrvar[i].SetActive(true);
         }
         DaysLeft = Human.DaysLeft;
         EnemyCounter.text = war[b].ToString();
@@ -54,4 +66,5 @@ public class wars : MonoBehaviour
     {
         Days.text = (DaysToWar - DaysLeft).ToString();
     }
+
 }
