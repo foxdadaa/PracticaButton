@@ -32,6 +32,7 @@ public class warrior : MonoBehaviour
             time = MaxTime;
             cheack = true;
             human.cheakfood();
+            timerImage.fillAmount = 1f;
         }
         else
         {
@@ -50,6 +51,7 @@ public class warrior : MonoBehaviour
             cheack = false;
             time = MaxTime;
             cwarr.creatwar();
+            timerImage.fillAmount = 1f;
         }
         timerImage.fillAmount = time / MaxTime;
     }

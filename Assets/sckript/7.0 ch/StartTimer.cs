@@ -14,7 +14,7 @@ public class StartTimer : MonoBehaviour
     public Image timerImage;
     public Food eda;
     public Human human;
-
+    
     public void StartGame()
     {
         if (Human.pause == true) return;
@@ -30,6 +30,7 @@ public class StartTimer : MonoBehaviour
             Human.food -= 5;
             time = MaxTime;
             cheack = true;
+            timerImage.fillAmount = 1f;
             human.cheakfood();
         }
         else
@@ -45,11 +46,13 @@ public class StartTimer : MonoBehaviour
 
         if (time <= 0) 
         {
+
             Human.cheak = true;
             cheack = false;
             eda.foood();
             //Debug.Log(2);
             time = MaxTime;
+            timerImage.fillAmount = 1f;
             //Debug.Log("Test::Update(); -- timerImage:" + timerImage);
         }
 
@@ -60,7 +63,7 @@ public class StartTimer : MonoBehaviour
     }
     public void restartGame()
     {
-        if (timerImage != null) timerImage.fillAmount = 0f;
+        if (timerImage != null) timerImage.fillAmount = 1f;
         MaxTime = 1f;
         cheack = false;
         human.cheakfood();

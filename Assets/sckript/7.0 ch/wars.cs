@@ -12,22 +12,24 @@ public class wars : MonoBehaviour
     int warriors;
     public GameObject[] warrvar = {};
     public int DaysToWar = 7;
-    private int[] war = {2, 4 , 6 , 10};
+    private int[] war = {2, 4 , 6 , 8 , 10};
     public static int DaysLeft;
     public TMP_Text Days;
     public TMP_Text EnemyCounter;
     public TMP_Text CounterWar;
     public static int b = 0;
     public GameObject ResMenu;
+    public GameObject WinMenu;
     private void Start()
     {
-        for (int i = 0; i < 7; i++)
+        for (int i = 0; i < 14; i++)
         {
             warrvar[i].SetActive(false);
         }
     }
     private void Update()
     {
+
         warriors = Human.war;
         evilwarrior = Human.EnemyGo;
         if (evilwarrior == false)
@@ -47,7 +49,6 @@ public class wars : MonoBehaviour
             Human.DaysLeft = 0;
             if (warriors - war[b] < 0)
             {
-                //окно проигрыша
                 ResMenu.SetActive(true);
                 Human.pause = true;
                 Time.timeScale = 0;
@@ -59,6 +60,12 @@ public class wars : MonoBehaviour
                 DaysToWar = 5 + b;
                 // сверху сделать увеличение дней
                 b = b + 1;
+                if(b == 6)
+                {
+                    WinMenu.SetActive(true);
+                    Human.pause = true;
+                    Time.timeScale = 0;
+                }
             }
         }
     }
