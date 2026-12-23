@@ -79,7 +79,6 @@ public class Human : MonoBehaviour
                     Time.timeScale = 0;
                     restart.SetActive(true);
                     pause = true;
-                    //��������� ���� ���������
                     return;
                 }
                 millet.text = food.ToString();

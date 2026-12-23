@@ -19,9 +19,7 @@ public class warrior : MonoBehaviour
     public void StartGame()
     {
         if (Human.pause == true) return;
-        //Debug.Log("Test::Start(); -- timerImage:" + timerImage);
         if (timerImage == null) timerImage = GetComponent<UnityEngine.UI.Image>();
-        //Debug.Log("Test::Start(); -- timerImage:" + timerImage);
         if (cheack == true)
         {
             return;

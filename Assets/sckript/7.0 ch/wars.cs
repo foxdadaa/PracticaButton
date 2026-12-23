@@ -43,7 +43,6 @@ public class wars : MonoBehaviour
         DaysLeft = Human.DaysLeft;
         EnemyCounter.text = war[b].ToString();
         Days.text = (DaysToWar - DaysLeft).ToString();
-        //Debug.Log(Days.text.ToString());
         if(DaysToWar - DaysLeft == 0)
         {
             Human.DaysLeft = 0;
@@ -58,7 +57,6 @@ public class wars : MonoBehaviour
                 Human.war = Human.war - war[b];
                 CounterWar.text = Human.war.ToString();
                 DaysToWar = 5 + b;
-                // сверху сделать увеличение дней
                 b = b + 1;
                 if(b == 6)
                 {
